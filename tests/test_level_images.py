@@ -69,7 +69,7 @@ def test_sensor_value_is_an_image_tag() -> None:
     assert server.img("center_level", -5) == (
         "<img src='http://192.168.1.2:9999/level/center_level.svg?v=-5.0' width='216' height='50'>"
     )
-    assert "width='136' height='96'" in server.img("volume", -40)
+    assert "width='136' height='52'" in server.img("volume", -40)
 
 
 def test_served_over_http() -> None:

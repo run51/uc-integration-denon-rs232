@@ -32,7 +32,7 @@ FONT = 'font-family="Poppins, sans-serif"'
 
 # Picture sizes, fitted to the widgets they were designed for (a little narrower than the widget:
 # the Remote appends a space after the value).
-CARD_SIZE = (136, 96)  # volume: a 2x3 tile of a 6x12 page
+CARD_SIZE = (136, 52)  # volume: compact, fits a 2x2 tile of a 6x12 page (above the page indicator dots)
 BAR_SIZE = (216, 50)  # other levels: a 2x1 tile of a 4x7 page
 
 
@@ -45,15 +45,15 @@ def _number(value: float, signed: bool) -> str:
 def level_card(cfg: NumberConfig, value: float) -> str:
     """Large value with its unit, a thin bar filling from the minimum (master volume)."""
     w, h = CARD_SIZE
-    th = 16
+    th = 12
     x0, span = 6, w - 12
-    y = h - th - 4
+    y = h - th - 2
     clamped = min(max(value, cfg.minimum), cfg.maximum)
     fill = max(span * (clamped - cfg.minimum) / (cfg.maximum - cfg.minimum), th)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
-        f'<text x="{w / 2}" y="{y - 16}" text-anchor="middle" {FONT} font-size="38" fill="{BLUE}">'
-        f'{_number(value, False)}<tspan font-size="18" fill="{GREY}"> dB</tspan></text>'
+        f'<text x="{w / 2}" y="{y - 7}" text-anchor="middle" {FONT} font-size="34" fill="{BLUE}">'
+        f'{_number(value, False)}<tspan font-size="17" fill="{GREY}"> dB</tspan></text>'
         f'<rect x="{x0}" y="{y}" width="{span}" height="{th}" rx="{th / 2}" fill="{TRACK}"/>'
         f'<rect x="{x0}" y="{y}" width="{fill:.1f}" height="{th}" rx="{th / 2}" fill="{BLUE}"/>'
         "</svg>"
